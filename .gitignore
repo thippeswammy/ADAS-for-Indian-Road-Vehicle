@@ -16,14 +16,14 @@ env/
 .DS_Store
 Thumbs.db
 
-# Datasets & Training Outputs
-dataset/
-datasets/
-dataset_videos/
-runs/
-road_segmentation_runs/
-feature_maps/
-outputs/
+# Datasets & Training Outputs (anchored to repo root so huggingface/dataset/ is tracked)
+/dataset/
+/datasets/
+/dataset_videos/
+/runs/
+/road_segmentation_runs/
+/feature_maps/
+/outputs/
 
 # Large Model Weights (hosted on Hugging Face / Google Drive)
 weights/

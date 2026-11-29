@@ -19,7 +19,7 @@ Built on **YOLOv8l-Seg**, this project provides an end-to-end Advanced Driver As
 
 https://github.com/user-attachments/assets/c799c248-3dcf-4942-b0d6-d8d7b0c3a33e
 
-- 📹 **Watch Full HD Demo Video**: [Google Drive](https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link) • **Local Repo Clip**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4)
+- 🌐 **Interactive Demo Showcase (GitHub Pages)**: https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ • **Repo Clip**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4)
 - 🎞️ **Paired Dataset Preview (Original | SAM2 Mask | Overlay)**: [`assets/dataset_preview.mp4`](assets/dataset_preview.mp4)
 
 ![Dataset Preview](assets/dataset_poster.jpg)
@@ -111,9 +111,8 @@ python hub/hf_loader.py dataset \
   --output-dir dataset_videos
 ```
 
-- **Hugging Face Model Card**: [huggingface/model/README.md](huggingface/model/README.md) (`Thippeswammy/adas-indian-road-yolov8l-seg`)
-- **Hugging Face Dataset Card**: [huggingface/dataset/README.md](huggingface/dataset/README.md) (`Thippeswammy/adas-indian-road-dataset`)
-- **Google Drive Mirror**: [Download Model Weights (`best.pt`)](https://drive.google.com/file/d/1jWOH5aDEPbf-oOUqRSweqnsfHgOfhyfb/view?usp=sharing)
+- **Hugging Face Model Hub**: [`Thippeswammy/adas-indian-road-yolov8l-seg`](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg) ([Model Card](huggingface/model/README.md))
+- **Hugging Face Dataset Hub**: [`Thippeswammy/adas-indian-road-dataset`](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset) ([Dataset Card](huggingface/dataset/README.md))
 
 ---
 
@@ -213,8 +212,8 @@ python visualization/visualize_yolov8_filters_feature_maps.py \
 
 ### Demo Video & GitHub Pages Showcase
 
-- 📹 **Full Demo Video**: [Watch on Google Drive](https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link)
-- 🌐 **GitHub Pages Site**: [`docs/index.html`](docs/index.html) *(enable GitHub Pages from `master` → `/docs` to serve the interactive project page with embedded inference & dataset demo videos)*
+- 🌐 **Live GitHub Pages Site**: https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ ([`docs/index.html`](docs/index.html))
+- 🎬 **Repo Demo Clips**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4) • [`assets/dataset_preview.mp4`](assets/dataset_preview.mp4)
 
 ---
 

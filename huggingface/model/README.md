@@ -54,7 +54,7 @@ A fine-tuned **YOLOv8l-Seg** instance segmentation model trained specifically fo
 - **Paired Video Dataset**: [`Thippeswammy/adas-indian-road-dataset`](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset) *(53,611 aligned 1080p frames)*
 - **GitHub Repository**: [thippeswammy/ADAS-for-Indian-Road-Vehicle](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle)
 - **Live GitHub Wiki**: [ADAS-for-Indian-Road-Vehicle Wiki](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki)
-- **Full Demo Video**: [Watch ADAS Output Demo](https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link)
+- **Live Demo Page (GitHub Pages)**: [thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/)
 - **License**: MIT (see [Ultralytics Licensing Note](#licensing-note))
 
 ---
@@ -71,10 +71,10 @@ Indian roads present unstructured road edges, faded or missing lane markings, he
 
 <video controls autoplay muted loop playsinline width="100%" poster="assets/demo_poster.jpg">
   <source src="assets/demo_inference.mp4" type="video/mp4">
-  Your browser does not support embedded MP4 playback. <a href="https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link">Watch the full ADAS demo video here</a>.
+  Your browser does not support embedded MP4 playback. <a href="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">View the interactive demo page on GitHub Pages</a>.
 </video>
 
-- 📹 **Full HD ADAS Inference Demo Video**: [Watch on Google Drive](https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link)
+- 🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • **Direct Clip**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4)
 - 📊 **Training & Validation Visuals**:
 
 | Validation Batch Inference (`val_batch0_pred.jpg`) | Training & Validation Curves (`results.png`) |

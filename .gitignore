@@ -25,7 +25,7 @@ Thumbs.db
 /feature_maps/
 /outputs/
 
-# Large Model Weights (hosted on Hugging Face / Google Drive)
+# Large Model Weights (hosted on Hugging Face Hub)
 weights/
 *.pt
 *.pth

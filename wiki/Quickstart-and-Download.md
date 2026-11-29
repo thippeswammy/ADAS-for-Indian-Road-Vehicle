@@ -26,10 +26,9 @@ pip install -r requirements.txt
 
 | Resource | Hugging Face Repository | Size | Who Needs It |
 | :--- | :--- | :---: | :--- |
-| **Model Weights Only (`best.pt`)** | `Thippeswammy/adas-indian-road-yolov8l-seg` | ~88 MB | Users running inference, demos, or fine-tuning |
-| **Paired Video Dataset** (`originalVideoDataset.mp4` + `maskVideoDataset.mp4`) | `Thippeswammy/adas-indian-road-dataset` | ~6.2 GB | Users training, validating, or benchmarking from scratch |
-| **Google Drive Mirror (`best.pt`)** | [Download from Google Drive](https://drive.google.com/file/d/1jWOH5aDEPbf-oOUqRSweqnsfHgOfhyfb/view?usp=sharing) | ~88 MB | Alternate weight download |
-| **Full Inference Demo Video** | [Watch on Google Drive](https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link) | Online | Visual ADAS demo output |
+| **Model Weights Only (`best.pt`)** | [`Thippeswammy/adas-indian-road-yolov8l-seg`](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg) | ~88 MB | Users running inference, demos, or fine-tuning |
+| **Paired Video Dataset** (`originalVideoDataset.mp4` + `maskVideoDataset.mp4`) | [`Thippeswammy/adas-indian-road-dataset`](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset) | ~6.2 GB | Users training, validating, or benchmarking from scratch |
+| **Interactive Demo Page** | [GitHub Pages Showcase](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) | Online | Embedded inference & paired-dataset demo videos |
 
 ### Download Only the Model Weights (CLI)
 

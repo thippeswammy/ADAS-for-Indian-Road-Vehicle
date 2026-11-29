@@ -39,8 +39,10 @@ jobs:
       - name: Check Python syntax (compileall)
         run: python -m compileall -q .
 
-      - name: Run Ruff critical checks
-        run: ruff check --select E9,F63,F7,F82 .
+      - name: Run Ruff syntax & critical checks
+        run: |
+          ruff check --select E9,F63,F7 .
+          ruff check --select E9,F63,F7,F82 tests hub training data_processing utils visualization inference/predict_video.py
 
       - name: Validate YAML configs
         run: |

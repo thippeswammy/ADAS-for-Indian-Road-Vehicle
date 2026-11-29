@@ -59,13 +59,14 @@ For a deeper architectural walkthrough, see [wiki/Architecture-and-Pipeline.md](
 
 ## Dataset
 
-The Indian road dataset consists of **40 real-world driving videos** packaged as two strictly frame-aligned Full HD MP4 containers (**53,611 frames** at `1920×1080`, `30 FPS`, total ~6.2 GB instead of >100 GB uncompressed):
+The Indian road dataset consists of **40 real-world driving videos** auto-labeled and verified using our companion annotation ecosystem **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** ([Docs](https://thippeswammy.github.io/AutoSegmentor/) • [`pip install autosegmentor`](https://pypi.org/project/autosegmentor/)), which combines a PyQt5 interactive UI with **Meta AI's SAM2** temporal mask propagation and **CoTracker3**. All **53,611 frames** (`1920×1080`, `30 FPS`) are packaged as two strictly frame-aligned MP4 containers (~6.2 GB total instead of >100 GB uncompressed):
 
 | Artifact | Specs | Description |
 | :--- | :--- | :--- |
 | **`originalVideoDataset.mp4`** | `1920×1080`, `30 FPS`, `53,611` frames (`~5.5 GB`) | Forward-facing Indian dashcam RGB footage across highways, urban streets, and rural roads (sunny, cloudy, rainy, nighttime). |
-| **`maskVideoDataset.mp4`** | `1920×1080`, `30 FPS`, `53,611` frames (`~722 MB`) | Frame-aligned binary white-on-black road masks generated via **SAM2 (Segment Anything Model 2)** and verified. |
+| **`maskVideoDataset.mp4`** | `1920×1080`, `30 FPS`, `53,611` frames (`~722 MB`) | Frame-aligned binary white-on-black road masks generated and verified via **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** (SAM2 mask propagation). |
 
+- **Create Your Own Road Dataset**: Use **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** (`python run_main.py --demo road` or drop your own dashcam video into `workspace/VideoInputs/`) to auto-label new driving videos with SAM2.
 - **Ready-to-Train Conversion API**: [`data_processing/video_pair_to_yolo.py`](data_processing/video_pair_to_yolo.py) downloads the paired videos from Hugging Face (or reads them locally), decodes binary masks into normalized YOLO segmentation polygons, applies leakage-free temporal-block splitting (`80%` train / `10%` valid / `10%` test), and writes `data.yaml`.
 - **External Format Support**: Converter included for **IDD 20k-II** (`data_processing/idd_converter/`).
 

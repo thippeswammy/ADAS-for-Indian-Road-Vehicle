@@ -52,6 +52,7 @@ A fine-tuned **YOLOv8l-Seg** instance segmentation model trained specifically fo
 
 - **Model Repository**: `Thippeswammy/adas-indian-road-yolov8l-seg` *(model-only lightweight download)*
 - **Paired Video Dataset**: [`Thippeswammy/adas-indian-road-dataset`](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset) *(53,611 aligned 1080p frames)*
+- **Dataset Creation Tool**: [**AutoSegmentor**](https://github.com/thippeswammy/AutoSegmentor) ([Docs](https://thippeswammy.github.io/AutoSegmentor/) • `SAM2` + `CoTracker3` + PyQt5 UI)
 - **GitHub Repository**: [thippeswammy/ADAS-for-Indian-Road-Vehicle](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle)
 - **Live GitHub Wiki**: [ADAS-for-Indian-Road-Vehicle Wiki](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki)
 - **Live Demo Page (GitHub Pages)**: [thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/)

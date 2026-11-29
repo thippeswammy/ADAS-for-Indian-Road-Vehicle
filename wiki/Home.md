@@ -20,7 +20,7 @@ Standard ADAS datasets (such as KITTI, Cityscapes, or BDD100K) assume well-marke
 2. **Heterogeneous Traffic**: Two-wheelers, auto-rickshaws, buses, overloaded trucks, pedestrians, handcarts, and stray animals sharing the same corridor.
 3. **Challenging Visual Conditions**: Intense glare, monsoon rain, dust, shadows under flyovers, and low-light nighttime roads.
 
-This project addresses these challenges using a custom **YOLOv8l-Seg** road segmentation model (`RoadSeg`) trained on 45,000+ SAM2-annotated Indian driving frames, combined with optional multi-model obstacle subtraction and SLIC superpixel boundary refinement.
+This project addresses these challenges using a custom **YOLOv8l-Seg** road segmentation model (`RoadSeg`) trained on **53,611** Indian driving frames auto-labeled with our companion tool **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** (SAM2 + CoTracker3 + PyQt5 UI), combined with optional multi-model obstacle subtraction and SLIC superpixel boundary refinement.
 
 ---
 

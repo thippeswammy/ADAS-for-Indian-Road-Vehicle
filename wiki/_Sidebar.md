@@ -15,6 +15,7 @@
 
 - [GitHub Repository](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle)
 - [Live GitHub Pages Demo](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/)
+- [✨ AutoSegmentor (Dataset Tool)](https://github.com/thippeswammy/AutoSegmentor)
 - [🤗 HF Model (`adas-indian-road-yolov8l-seg`)](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg)
 - [🤗 HF Dataset (`adas-indian-road-dataset`)](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset)
 - [HF Model Card (GitHub)](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/blob/master/huggingface/model/README.md)

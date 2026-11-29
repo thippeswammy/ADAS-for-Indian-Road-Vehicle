@@ -168,6 +168,7 @@
         <a class="btn" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki">Live GitHub Wiki</a>
         <a class="btn hf" href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg">🤗 HF Model (Model-Only)</a>
         <a class="btn hf" href="https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset">🤗 HF Paired Video Dataset</a>
+        <a class="btn" href="https://github.com/thippeswammy/AutoSegmentor">✨ AutoSegmentor (Dataset Tool)</a>
       </div>
     </div>
   </header>
@@ -213,7 +214,7 @@
     <section id="dataset">
       <h2>Paired Video Dataset Preview</h2>
       <p class="section-desc">
-        All 53,611 frames are distributed as two frame-synchronized 1080p MP4 videos (<code>originalVideoDataset.mp4</code> + <code>maskVideoDataset.mp4</code>, ~6.2 GB total) with a one-command converter to Ultralytics YOLO format.
+        All 53,611 frames were auto-labeled and verified using our companion tool <a href="https://github.com/thippeswammy/AutoSegmentor" target="_blank" rel="noopener"><strong>AutoSegmentor</strong></a> (SAM2 + CoTracker3 + PyQt5 UI) and are distributed as two frame-synchronized 1080p MP4 videos (<code>originalVideoDataset.mp4</code> + <code>maskVideoDataset.mp4</code>, ~6.2 GB total) with a one-command converter to Ultralytics YOLO format.
       </p>
       <div class="video-shell">
         <video controls autoplay muted loop playsinline poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_poster.jpg">

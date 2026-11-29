@@ -11,10 +11,28 @@ To keep downloads fast and storage compact (~6.2 GB instead of >100 GB of uncomp
 | File | Resolution | FPS | Frames | Size | Format |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`originalVideoDataset.mp4`** | `1920 × 1080` | `30.00` | `53,611` | `~5.5 GB` | Forward-facing Indian dashcam RGB footage (40 merged driving sessions across highways, urban arteries, and rural roads in sunny, cloudy, rainy, and night lighting). |
-| **`maskVideoDataset.mp4`** | `1920 × 1080` | `30.00` | `53,611` | `~722 MB` | Frame-aligned binary white-on-black road masks (`255` = `road`, `0` = `background`), annotated with **SAM2 (Segment Anything Model 2)** and verified. |
+| **`maskVideoDataset.mp4`** | `1920 × 1080` | `30.00` | `53,611` | `~722 MB` | Frame-aligned binary white-on-black road masks (`255` = `road`, `0` = `background`), created and verified using **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** (SAM2 temporal mask propagation). |
 
-- **Hugging Face Dataset Hub**: `Thippeswammy/adas-indian-road-dataset`
+- **Hugging Face Dataset Hub**: [`Thippeswammy/adas-indian-road-dataset`](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset)
+- **Dataset Creation & Auto-Labeling Pipeline**: [**AutoSegmentor**](https://github.com/thippeswammy/AutoSegmentor) ([Docs](https://thippeswammy.github.io/AutoSegmentor/) • [`pip install autosegmentor`](https://pypi.org/project/autosegmentor/))
 - **Class Schema (`RoadSeg`)**: Single class (`0: road`)
+
+---
+
+## Creating New Road Datasets with AutoSegmentor
+
+This dataset was built using our companion open-source auto-labeling repository **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)**, which combines **Meta AI's SAM2** temporal mask propagation, **CoTracker3** keypoint tracking, a **PyQt5** interactive desktop GUI, and a **DatasetManager** export toolchain.
+
+To annotate your own raw Indian road videos into aligned mask videos or YOLO datasets:
+
+```bash
+git clone --recursive https://github.com/thippeswammy/AutoSegmentor.git
+cd AutoSegmentor
+python install.py
+python run_main.py --demo road   # or run `python run_main.py` on your own videos
+```
+
+See the [AutoSegmentor Documentation](https://thippeswammy.github.io/AutoSegmentor/) for full setup, keyboard controls, and architecture details.
 
 ---
 

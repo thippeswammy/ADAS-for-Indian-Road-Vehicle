@@ -24,6 +24,7 @@ tags:
 A large-scale, **53,611-frame** Full HD (`1920×1080`) Indian road segmentation dataset packaged as two strictly frame-aligned MP4 video containers for fast download and compact storage.
 
 - **Dataset Repository**: `Thippeswammy/adas-indian-road-dataset`
+- **Dataset Creation Tool**: [**AutoSegmentor**](https://github.com/thippeswammy/AutoSegmentor) ([Docs](https://thippeswammy.github.io/AutoSegmentor/) • [`pip install autosegmentor`](https://pypi.org/project/autosegmentor/))
 - **Pretrained Model (Model-Only Download)**: [`Thippeswammy/adas-indian-road-yolov8l-seg`](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg)
 - **GitHub Repository (Conversion API & Training Code)**: [thippeswammy/ADAS-for-Indian-Road-Vehicle](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle)
 - **Live GitHub Wiki**: [Dataset Preparation Guide](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki/Dataset-Preparation)
@@ -49,7 +50,23 @@ Storing **53,611** uncompressed `1920×1080` RGB images + **53,611** binary road
 | File | Resolution | FPS | Frame Count | Size | Content |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | `originalVideoDataset.mp4` | `1920 × 1080` | `30.00` | `53,611` | `~5.5 GB` | Forward-facing Indian dashcam RGB driving footage (40 merged driving videos across highways, urban streets, and rural roads; sunny, cloudy, rainy, and nighttime scenes). |
-| `maskVideoDataset.mp4` | `1920 × 1080` | `30.00` | `53,611` | `~722 MB` | Frame-aligned binary road segmentation masks (white `255` = `road`, black `0` = `background`), generated via **SAM2 (Segment Anything Model 2)** and manually verified. |
+| `maskVideoDataset.mp4` | `1920 × 1080` | `30.00` | `53,611` | `~722 MB` | Frame-aligned binary road segmentation masks (white `255` = `road`, black `0` = `background`), generated and verified with **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** (SAM2 temporal mask propagation). |
+
+---
+
+## How This Dataset Was Created (`AutoSegmentor`)
+
+All 53,611 masks in this dataset were annotated and verified using our open-source auto-labeling pipeline **[AutoSegmentor](https://github.com/thippeswammy/AutoSegmentor)** ([Documentation](https://thippeswammy.github.io/AutoSegmentor/) • [PyPI](https://pypi.org/project/autosegmentor/)):
+
+- Combines a **PyQt5 interactive desktop UI** with **SAM2** temporal mask propagation and **CoTracker3** tracking to label long driving videos with minimal manual prompts.
+- Want to create or extend this dataset with your own driving videos? Clone AutoSegmentor and run the bundled road segmentation workflow:
+  ```bash
+  git clone --recursive https://github.com/thippeswammy/AutoSegmentor.git
+  cd AutoSegmentor
+  python install.py
+  python run_main.py --demo road
+  ```
+- Or install the core engine directly via `pip install autosegmentor`.
 
 > **Need only the trained model for inference?** Download just `best.pt` from [`Thippeswammy/adas-indian-road-yolov8l-seg`](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg) without downloading the 6.2 GB video dataset.
 

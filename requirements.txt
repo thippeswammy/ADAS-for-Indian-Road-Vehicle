@@ -1,15 +1,31 @@
-GPUtil
-matplotlib
-numpy
-Pillow
-psutil
-tqdm
-PyYAML
-seaborn
-ultralytics
-torch
-torchvision
-pandas
-scikit-learn
-albumentations
-opencv-python
+# Core deep learning & computer vision
+ultralytics>=8.2.0
+torch>=2.0.0
+torchvision>=0.15.0
+huggingface_hub>=0.23.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+PyYAML>=6.0
+
+# Data processing & augmentation
+albumentations>=1.3.0
+scikit-image>=0.21.0
+tqdm>=4.66.0
+
+# Evaluation, metrics & plotting
+pandas>=2.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+openpyxl>=3.1.0
+
+# System & GPU monitoring
+psutil>=5.9.0
+GPUtil>=1.4.0
+nvidia-ml-py>=12.0.0
+
+# Optional legacy / experimental dependencies (install if using specific legacy scripts):
+# filterpy>=1.4.5      # Kalman tracking in inference/legacy/RoadSegmentPresentTesting.py
+# natsort>=8.4.0       # Natural sorting in inference/legacy/Road_segment_for_creating_exe_file.py
+# opencv-contrib-python # Required for cv2.ximgproc superpixels (LSC, SEEDS, CRS)

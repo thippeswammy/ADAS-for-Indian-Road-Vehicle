@@ -1,22 +1,41 @@
-/Model/GeneralPreTrained/bestZebraCrossing.pt
-/Model/YoloPreTrained/yolo11s-seg.pt
-/Model/YoloPreTrained/yolo11x-seg.pt
-/Model/GeneralPreTrained/yolov8Road_n-seg.pt
-/Model/GeneralPreTrained/yolov8Road_n-seg1.pt
-/Model/GeneralPreTrained/yolov8Road_n-seg2.pt
-/Model/RoadSeg/weights/best.pt
-/road_segmentation_runs/
-/yolo11n.pt
-/yolov8s-seg.pt
-/yolov8x-seg.pt
-/Model/RoadSeg/weights/bestNew.pt
-/ultralytics
-/ultralytics11
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
 
-Model/
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datasets & Training Outputs
 dataset/
+datasets/
+dataset_videos/
+runs/
+road_segmentation_runs/
 feature_maps/
-RoadSegment/
-training/
-*.pyc
-.idea/vcs.xml
+outputs/
+
+# Large Model Weights (hosted on Hugging Face / Google Drive)
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+Model/RoadSeg/weights/
+Model/GeneralPreTrained/
+Model/YoloPreTrained/
+
+# Local Clones / Scratch
+/ultralytics/
+/ultralytics11/

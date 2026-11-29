@@ -83,6 +83,10 @@ def video2images(video_path, output_images_dir):
 
 
 if __name__ == "__main__":
-    VIDEO_PATH_TEMPLATE = r'D:\downloadFiles\front_3\video{}.mp4'
-    OUTPUT_DIR = r'F:\images1'
-    video2images(VIDEO_PATH_TEMPLATE, OUTPUT_DIR)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Extract frames from a video in parallel.")
+    parser.add_argument("--video", required=True, help="Path to the input video file.")
+    parser.add_argument("--output-dir", required=True, help="Directory to save extracted frames.")
+    args = parser.parse_args()
+    video2images(args.video, args.output_dir)

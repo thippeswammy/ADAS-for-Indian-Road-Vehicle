@@ -49,10 +49,12 @@ class images_resize:
 
 
 if __name__ == "__main__":
-    # Configuration
-    original_images_folder = r'img_folder1'
-    output_original_folder = r'img_folder2'
+    import argparse
 
-    # Create an instance of ImageCopier and run it
-    copier = images_resize(original_images_folder, output_original_folder)
+    parser = argparse.ArgumentParser(description="Resize all images in a folder in parallel.")
+    parser.add_argument("--input-dir", required=True, help="Directory containing source images.")
+    parser.add_argument("--output-dir", required=True, help="Directory to save resized images.")
+    args = parser.parse_args()
+
+    copier = images_resize(args.input_dir, args.output_dir)
     copier.run()

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADAS for Indian Road Vehicle — YOLOv8l-Seg Road Segmentation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1a2442;
+      --border: #26345d;
+      --text: #edf2ff;
+      --muted: #9fb0d9;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162246, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 64px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent-2); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .btn.hf { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .metric-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .metric-lbl { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+    section { padding: 36px 0; }
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 20px; }
+    .video-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    pre {
+      background: #080c18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="pill">YOLOv8l-Seg • 53,611 Annotated Frames • Real-Time Indian Road ADAS</div>
+      <h1>ADAS for Indian Road Vehicle</h1>
+      <p class="subtitle">
+        Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC superpixel
+        boundary refinement tailored for unstructured Indian driving environments.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle">GitHub Repository</a>
+        <a class="btn" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki">Live GitHub Wiki</a>
+        <a class="btn hf" href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg">🤗 HF Model (Model-Only)</a>
+        <a class="btn hf" href="https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset">🤗 HF Paired Video Dataset</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="metrics">
+      <div class="card">
+        <div class="metric-val">0.8983</div>
+        <div class="metric-lbl">Mean IoU (854×480 Test)</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">95.21%</div>
+        <div class="metric-lbl">Pixel Accuracy (Precision 0.9692)</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">0.8389</div>
+        <div class="metric-lbl">Peak Mask mAP@50 (Epoch 63)</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">53,611</div>
+        <div class="metric-lbl">Aligned 1080p SAM2-Labeled Frames</div>
+      </div>
+    </div>
+
+    <section id="demo">
+      <h2>ADAS Model Inference Demo</h2>
+      <p class="section-desc">
+        Live road segmentation and vehicle safe-corridor output on real Indian road dashcam footage at 854×480 resolution.
+      </p>
+      <div class="video-shell">
+        <video controls autoplay muted loop playsinline poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_poster.jpg">
+          <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4" type="video/mp4" />
+          <source src="../assets/demo_inference.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="caption">
+          <span>YOLOv8l-Seg (<code>RoadSeg</code>) drivable road mask + vehicle obstacle detection</span>
+          <a href="https://drive.google.com/file/d/112LswURMs_aveyLxTfg6pWAl1nmTxpx8/view?usp=drive_link" target="_blank" rel="noopener">Watch Full HD Video on Google Drive ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <h2>Paired Video Dataset Preview</h2>
+      <p class="section-desc">
+        All 53,611 frames are distributed as two frame-synchronized 1080p MP4 videos (<code>originalVideoDataset.mp4</code> + <code>maskVideoDataset.mp4</code>, ~6.2 GB total) with a one-command converter to Ultralytics YOLO format.
+      </p>
+      <div class="video-shell">
+        <video controls autoplay muted loop playsinline poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_poster.jpg">
+          <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4" type="video/mp4" />
+          <source src="../assets/dataset_preview.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="caption">
+          <span>3-Panel Preview: Original Dashcam (1080p) | SAM2 Binary Road Mask | Aligned Overlay</span>
+          <a href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki/Dataset-Preparation">Dataset Conversion API Docs ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart (Model-Only or Full Dataset)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Download Only the Model &amp; Run Inference</h3>
+          <pre><code>pip install -r requirements.txt
+
+python inference/predict_video.py \
+  --source path/to/dashcam.mp4 \
+  --hf-repo Thippeswammy/adas-indian-road-yolov8l-seg \
+  --resolution 854 480 \
+  --side-by-side \
+  --save outputs/demo_inference.mp4</code></pre>
+        </div>
+        <div class="card">
+          <h3>Download Dataset &amp; Convert to YOLO</h3>
+          <pre><code>python data_processing/video_pair_to_yolo.py \
+  --hf-dataset-repo Thippeswammy/adas-indian-road-dataset \
+  --output-dir dataset/indian_road_yolo \
+  --split-mode block \
+  --stride 1</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Training &amp; Validation Diagnostics</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>100-Epoch Loss &amp; mAP Curves</h3>
+          <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/Model/RoadSeg/results.png" alt="YOLOv8l-Seg Training Curves" />
+        </div>
+        <div class="card">
+          <h3>Validation Batch Predictions</h3>
+          <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/Model/RoadSeg/val_batch0_pred.jpg" alt="Validation Batch Predictions" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      ADAS for Indian Road Vehicle • MIT License • Maintained by <a href="https://github.com/thippeswammy">@thippeswammy</a>
+    </div>
+  </footer>
+</body>
+</html>

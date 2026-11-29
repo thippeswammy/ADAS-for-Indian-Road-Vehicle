@@ -64,7 +64,10 @@ def image2video(inp_dir, output_video_dir):
 
 
 if __name__ == "__main__":
-    # Set input and output directories
-    input_dir = r"D:\downloadFiles\front_3\MaskImages"
-    output_video_path = r"maskVideoDataset1.mp4"
-    image2video(input_dir, output_video_path)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Combine a folder of images into an MP4 video.")
+    parser.add_argument("--input-dir", required=True, help="Directory containing input images.")
+    parser.add_argument("--output", required=True, help="Path to output MP4 video file.")
+    args = parser.parse_args()
+    image2video(args.input_dir, args.output)

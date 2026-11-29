@@ -1,0 +1,24 @@
+# Example YOLO instance segmentation dataset configuration for Indian Road Segmentation
+# Copy this file to configs/road_dataset.yaml and update `path` to your local dataset directory.
+#
+# Expected directory structure:
+# dataset/
+# ├── train/
+# │   ├── images/
+# │   └── labels/
+# ├── valid/
+# │   ├── images/
+# │   └── labels/
+# └── test/
+#     ├── images/
+#     └── labels/
+
+path: ./dataset
+train: train/images
+val: valid/images
+test: test/images
+
+# Single-class road segmentation (matches Model/RoadSeg)
+nc: 1
+names:
+  0: road

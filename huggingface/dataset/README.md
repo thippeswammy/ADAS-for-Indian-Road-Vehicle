@@ -34,12 +34,9 @@ A large-scale, **53,611-frame** Full HD (`1920×1080`) Indian road segmentation 
 
 ## Dataset Preview Video (Original Dashcam | SAM2 Road Mask | Aligned Overlay)
 
-<video controls autoplay muted loop playsinline width="100%" poster="assets/dataset_poster.jpg">
-  <source src="assets/dataset_preview.mp4" type="video/mp4">
-  Your browser does not support embedded MP4 playback.
-</video>
+[![ADAS Indian Road Paired Video Dataset Preview](assets/dataset_preview.gif)](assets/dataset_preview.mp4)
 
-> Sample 8-second preview extracted directly from `originalVideoDataset.mp4` and `maskVideoDataset.mp4` demonstrating 1-to-1 frame synchronization across all **53,611** frames.
+> Sample 8-second preview extracted directly from `originalVideoDataset.mp4` and `maskVideoDataset.mp4` demonstrating 1-to-1 frame synchronization across all **53,611** frames. Click the preview to open the full MP4 clip ([`assets/dataset_preview.mp4`](assets/dataset_preview.mp4)).
 
 ---
 

@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/c799c248-3dcf-4942-b0d6-d8d7b0c3a33e
 - 🌐 **Interactive Demo Showcase (GitHub Pages)**: https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ • **Repo Clip**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4)
 - 🎞️ **Paired Dataset Preview (Original | SAM2 Mask | Overlay)**: [`assets/dataset_preview.mp4`](assets/dataset_preview.mp4)
 
-![Dataset Preview](assets/dataset_poster.jpg)
+[![Dataset Preview](assets/dataset_preview.gif)](assets/dataset_preview.mp4)
 
 ---
 

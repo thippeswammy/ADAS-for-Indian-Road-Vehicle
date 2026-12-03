@@ -70,10 +70,9 @@ Indian roads present unstructured road edges, faded or missing lane markings, he
 
 ## Model Inference Output Demo
 
-<video controls autoplay muted loop playsinline width="100%" poster="assets/demo_poster.jpg">
-  <source src="assets/demo_inference.mp4" type="video/mp4">
-  Your browser does not support embedded MP4 playback. <a href="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">View the interactive demo page on GitHub Pages</a>.
-</video>
+[![ADAS Indian Road Segmentation Inference Demo](assets/demo_inference.gif)](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/)
+
+> *Click the animated preview above to open the interactive full-HD MP4 demo on [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/), or download the raw MP4 clip directly: [`assets/demo_inference.mp4`](assets/demo_inference.mp4).*
 
 - 🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • **Direct Clip**: [`assets/demo_inference.mp4`](assets/demo_inference.mp4)
 - 📊 **Training & Validation Visuals**:

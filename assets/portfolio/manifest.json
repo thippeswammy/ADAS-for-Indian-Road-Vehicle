@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "repo": "ADAS-for-Indian-Road-Vehicle",
+  "updatedAt": "2026-12-11T18:19:12Z",
+  "items": [
+    {
+      "type": "video",
+      "url": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4",
+      "poster": "demo_inference.poster.webp",
+      "title": "Real-Time YOLOv8l-Seg Drivable Road & Safe-Corridor Inference",
+      "width": 852,
+      "height": 480,
+      "duration": 21.13,
+      "hasAudio": true
+    },
+    {
+      "type": "video",
+      "src": "road_segmentation_full.mp4",
+      "poster": "road_segmentation_full.poster.webp",
+      "title": "Extended Indian Highway & Urban Road Segmentation Run",
+      "width": 960,
+      "height": 540,
+      "duration": 94.21,
+      "hasAudio": false
+    },
+    {
+      "type": "video",
+      "url": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4",
+      "poster": "dataset_preview.poster.webp",
+      "title": "Paired 53.6k-Frame Dataset Preview (Original | SAM2 Mask | Overlay)",
+      "width": 1278,
+      "height": 240,
+      "duration": 8.0,
+      "hasAudio": false,
+      "fit": "contain"
+    },
+    {
+      "type": "image",
+      "src": "val_batch0_pred.webp",
+      "title": "Validation Batch Predictions (Including Noisy & Low-Light Frames)",
+      "width": 1400,
+      "height": 802,
+      "fit": "contain"
+    },
+    {
+      "type": "image",
+      "src": "training_results.webp",
+      "title": "YOLOv8l-Seg Training Loss, Precision, Recall & Mask mAP Curves",
+      "width": 1400,
+      "height": 467,
+      "fit": "contain"
+    }
+  ]
+}

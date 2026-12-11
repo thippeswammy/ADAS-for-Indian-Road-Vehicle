@@ -8,7 +8,7 @@ Welcome to the technical documentation wiki for **ADAS for Indian Road Vehicle**
 
 https://github.com/user-attachments/assets/c799c248-3dcf-4942-b0d6-d8d7b0c3a33e
 
-🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • 🤗 **Model & Dataset**: [HF Model](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg) | [HF Dataset](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset)
+🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • 🎞️ **Extended Demo & Manifest**: [`assets/portfolio/manifest.json`](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/blob/master/assets/portfolio/manifest.json) • 🤗 **Model & Dataset**: [HF Model](https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg) | [HF Dataset](https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset)
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repo": "ADAS-for-Indian-Road-Vehicle",
-  "updatedAt": "2026-12-11T18:19:12Z",
+  "updatedAt": "2026-12-12T15:32:53Z",
   "items": [
     {
       "type": "video",
@@ -32,22 +32,6 @@
       "height": 240,
       "duration": 8.0,
       "hasAudio": false,
-      "fit": "contain"
-    },
-    {
-      "type": "image",
-      "src": "val_batch0_pred.webp",
-      "title": "Validation Batch Predictions (Including Noisy & Low-Light Frames)",
-      "width": 1400,
-      "height": 802,
-      "fit": "contain"
-    },
-    {
-      "type": "image",
-      "src": "training_results.webp",
-      "title": "YOLOv8l-Seg Training Loss, Precision, Recall & Mask mAP Curves",
-      "width": 1400,
-      "height": 467,
       "fit": "contain"
     }
   ]

@@ -1,289 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADAS for Indian Road Vehicle — YOLOv8l-Seg Road Segmentation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADAS for Indian Road Vehicle — Drivable Road &amp; Safe-Corridor Showcase</title>
+  <meta name="description" content="Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC boundary refinement built on YOLOv8l-Seg for unstructured Indian driving environments.">
+  <meta name="theme-color" content="#06060f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ADAS for Indian Road Vehicle — Drivable Road &amp; Safe-Corridor Showcase">
+  <meta property="og:description" content="Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC boundary refinement built on YOLOv8l-Seg for unstructured Indian driving environments.">
+  <meta property="og:url" content="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp">
+  <link rel="canonical" href="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
+    :root { --a: #10b981; --b: #38bdf8; --c: #fbbf24; --h1: #a7f3d0; --accent-rgb: 16,185,129; --b-rgb: 56,189,248; --c-rgb: 251,191,36; }
     :root {
-      --bg: #0b1020;
-      --surface: #131b31;
-      --surface-2: #1a2442;
-      --border: #26345d;
-      --text: #edf2ff;
-      --muted: #9fb0d9;
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --gold: #fbbf24;
+      --bg: #06060f;
+      --bg-card: rgba(11, 14, 30, 0.86);
+      --glass-strong: rgba(10, 12, 26, 0.92);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(255, 255, 255, 0.17);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --grad: linear-gradient(90deg, var(--a), var(--b));
+      --font-h: 'Outfit', system-ui, sans-serif;
+      --font-b: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --r: 22px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #162246, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.6;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: var(--h1); text-decoration: none; transition: color .2s; }
+    a:hover { color: #fff; }
+    b, strong { color: #fff; font-weight: 600; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: rgba(var(--accent-rgb), .45); }
+    .wrap { max-width: min(1240px, 94vw); margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 36px); }
+
+    /* background: road canvas + radial glow */
+    #cloud { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+    .vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(60vw 50vh at 12% 8%, rgba(var(--accent-rgb), .14), transparent 70%),
+                  radial-gradient(55vw 55vh at 92% 100%, rgba(var(--b-rgb), .11), transparent 70%),
+                  radial-gradient(120vw 100vh at 50% 50%, transparent 55%, rgba(6, 6, 15, .78)); }
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 3000; pointer-events: none; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 12px rgba(var(--accent-rgb), .7); }
+
+    /* floating glass header */
+    header.top { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: min(1280px, 95vw); z-index: 2000;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 16px;
+      background: rgba(10, 15, 30, .65); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      transition: transform .55s var(--ease), background .4s; }
+    header.top.hidden { transform: translate(-50%, -160%); }
+    header.top.scrolled { background: var(--glass-strong); }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-h); font-weight: 700; color: var(--text); white-space: nowrap; font-size: 16px; min-width: 0; }
+    .brand img { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-hi); object-fit: cover; flex-shrink: 0; }
+    .brand .sep { color: var(--dim); font-weight: 500; }
+    .brand .repo { color: var(--h1); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+    nav.links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+    nav.links::-webkit-scrollbar { display: none; }
+    nav.links a { color: var(--muted); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 12px; white-space: nowrap; transition: color .25s, background .25s; }
+    nav.links a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+    nav.links a.active { color: #fff; background: rgba(var(--accent-rgb), .22); }
+    nav.links a.cta-nav { background: var(--grad); color: #0b0b14; font-weight: 600; margin-left: 6px; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(28px, 4vw, 60px); padding: 128px 0 40px; min-height: min(84vh, 760px); }
+    .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--b); margin-bottom: 18px; display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--b); }
+    .hero h1 { font-family: var(--font-h); font-size: clamp(32px, 4.2vw, 56px); line-height: 1.07; letter-spacing: -.025em; font-weight: 800; margin-bottom: 22px;
+      background: linear-gradient(180deg, #fff 30%, var(--h1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lead { font-size: 17px; color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 11px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 19px; border-radius: 14px; font-size: 14px; font-weight: 600; color: var(--text);
+      background: rgba(255, 255, 255, .045); border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+      transition: transform .35s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(255, 255, 255, .09); color: #fff; }
+    .btn.primary { background: var(--grad); color: #051612; border-color: transparent; box-shadow: 0 10px 30px rgba(var(--accent-rgb), .28); }
+    .btn.primary:hover { color: #051612; box-shadow: 0 14px 40px rgba(var(--accent-rgb), .42); }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .hero-art { position: relative; padding: 10px; border-radius: var(--r); background: var(--bg-card); border: 1px solid var(--border-hi); box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(var(--accent-rgb), .08); }
+    .hero-art::before { content: ""; position: absolute; top: 0; left: 18px; right: 18px; height: 2px; background: var(--grad); border-radius: 2px; }
+    .hero-art img { width: 100%; height: auto; border-radius: 14px; cursor: zoom-in; }
+    .hero-art .cap { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 10px 6px 2px; }
+    .hero-art .cap::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--a); box-shadow: 0 0 10px var(--a); flex-shrink: 0; }
+
+    /* metric tiles + tags */
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px; }
+    .metric { padding: 16px 16px 14px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: border-color .3s, transform .35s var(--ease); }
+    .metric:hover { border-color: rgba(var(--accent-rgb), .45); transform: translateY(-2px); }
+    .metric b { font-family: var(--font-h); font-size: 24px; line-height: 1.15; letter-spacing: -.01em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; overflow-wrap: anywhere; }
+    .metric span { font-size: 12.8px; color: var(--muted); line-height: 1.4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { font-family: var(--mono); font-size: 11.8px; padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--border); color: var(--h1); }
+    .hero-meta { padding: 0 0 20px; }
+
+    /* sections */
+    section.part { padding: 64px 0 40px; }
+    .part-head { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .part-num { font-family: var(--font-h); font-weight: 800; font-size: clamp(52px, 6.5vw, 88px); line-height: .85; -webkit-text-stroke: 1.5px rgba(148, 163, 184, .35);
+      background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; opacity: .9; }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--b); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    h2 { font-family: var(--font-h); font-size: clamp(24px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.12; }
+    h3 { font-family: var(--font-h); font-size: 19px; letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.25; }
+    p.lead { color: var(--muted); font-size: 16px; max-width: 78ch; margin-bottom: 22px; }
+    .part-head + p.lead { margin-top: -8px; }
+    p { margin-bottom: 12px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; color: var(--dim); }
+
+    /* glass card: gradient top bar + mouse glow */
+    .card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; overflow: hidden;
+      transition: transform .45s var(--ease), border-color .35s, box-shadow .4s; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); z-index: 3; }
+    .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 0;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .055), transparent 40%); }
+    .card:hover { border-color: var(--border-hi); box-shadow: 0 28px 60px rgba(0, 0, 0, .38); }
+    .card:hover::before { transform: scaleX(1); }
+    .card:hover::after { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+    .card h3 + p, .card h3 + ul { margin-top: 6px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .takeaway { border-left: 3px solid var(--a); background: linear-gradient(90deg, rgba(var(--accent-rgb), .10), transparent); padding: 18px 22px; border-radius: 0 16px 16px 0; font-size: 16px; color: #cbd5e1; }
+
+    /* pipeline steps */
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .step { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 18px 16px; transition: border-color .3s, box-shadow .3s; }
+    .step:hover { border-color: rgba(var(--accent-rgb), .6); box-shadow: 0 0 24px rgba(var(--accent-rgb), .18); }
+    .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 500 11.5px var(--mono); background: rgba(var(--accent-rgb), .26); color: #fff; margin-bottom: 10px; }
+    .step b { display: block; font-family: var(--font-h); font-size: 16.5px; margin-bottom: 5px; }
+    .step span { font-size: 13.8px; color: var(--muted); }
+
+    /* figures */
+    figure.shot { position: relative; background: var(--bg-card); border-radius: 18px; padding: 8px; overflow: hidden; border: 1px solid var(--border); }
+    figure.shot img, figure.shot video { width: 100%; height: auto; border-radius: 12px; display: block; background: #000; }
+    figure.shot img { cursor: zoom-in; }
+    video { max-width: 100%; display: block; }
+    figcaption { font-size: 13.2px; color: var(--muted); margin-top: 10px; text-align: center; }
+    .fig-wrap { display: flex; flex-direction: column; }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.clean li { padding-left: 18px; position: relative; color: #cbd5e1; font-size: 14.5px; }
+    ul.clean li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--grad); transform: rotate(45deg); }
+
+    .links-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); color: var(--text); }
+    .links-list a:last-child { border-bottom: none; }
+    .links-list a span { color: var(--dim); font-family: var(--mono); font-size: 12px; text-align: right; flex-shrink: 0; }
+    .links-list a:hover span { color: var(--b); }
+
+    footer { padding: 48px 0 60px; text-align: center; font-size: 13px; color: var(--dim); }
+    footer a { color: var(--muted); }
+    footer .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; }
+
+    /* reveal on scroll (only when JS runs) */
+    .rv .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .rv .reveal.in { opacity: 1; transform: none; }
+
+    /* lightbox */
+    #lb { position: fixed; inset: 0; background: rgba(2, 3, 8, .92); display: none; align-items: center; justify-content: center; z-index: 4000; padding: 4vw; cursor: zoom-out; backdrop-filter: blur(6px); }
+    #lb.on { display: flex; }
+    #lb img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+    .to-top { position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; z-index: 1500;
+      background: var(--glass-strong); border: 1px solid var(--border); color: var(--text); font-size: 18px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .to-top.on { opacity: 1; pointer-events: auto; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 112px; }
+      .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav.links a:not(.cta-nav) { display: none; }
     }
-    a { color: var(--accent-2); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    header {
-      padding: 64px 0 40px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+    @media (max-width: 680px) {
+      .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+      .part-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .part-num { font-size: 46px; }
+      .brand .t, .brand .sep { display: none; }
     }
-    .pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #86efac;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-    .subtitle {
-      max-width: 760px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent-2); text-decoration: none; }
-    .btn.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
-    .btn.hf { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin: 36px 0;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .metric-val {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-    .metric-lbl { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-    section { padding: 36px 0; }
-    h2 {
-      font-size: 1.65rem;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .section-desc { color: var(--muted); margin-bottom: 20px; }
-    .video-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    video {
-      width: 100%;
-      border-radius: 10px;
-      background: #000;
-      display: block;
-    }
-    .caption {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-    .card img {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-top: 10px;
-    }
-    pre {
-      background: #080c18;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      overflow-x: auto;
-      font-size: 0.88rem;
-      color: #dbeafe;
-      margin-top: 12px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 48px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    @media (prefers-reduced-motion: reduce) {
+      .rv .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .btn, .metric { transition: none; }
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container">
-      <div class="pill">YOLOv8l-Seg • 53,611 Annotated Frames • Real-Time Indian Road ADAS</div>
-      <h1>ADAS for Indian Road Vehicle</h1>
-      <p class="subtitle">
-        Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC superpixel
-        boundary refinement tailored for unstructured Indian driving environments.
-      </p>
-      <div class="btn-row">
-        <a class="btn primary" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle">GitHub Repository</a>
-        <a class="btn" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki">Live GitHub Wiki</a>
-        <a class="btn hf" href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg">🤗 HF Model (Model-Only)</a>
-        <a class="btn hf" href="https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset">🤗 HF Paired Video Dataset</a>
-        <a class="btn" href="https://github.com/thippeswammy/AutoSegmentor">✨ AutoSegmentor (Dataset Tool)</a>
+<body data-scene="road">
+<canvas id="cloud" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="top">
+  <a class="brand" href="https://thippeswammy.github.io/"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt=""><span class="t">Thippeswamy K S</span><span class="sep">/</span><span class="repo">ADAS-for-Indian-Road-Vehicle</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#demos">Demos</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#related">Links</a>
+    <a class="cta-nav" href="https://thippeswammy.github.io/">Portfolio</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left reveal">
+      <div class="eyebrow">Computer vision · Drivable road segmentation · Indian roads</div>
+      <h1>ADAS perception, <span class="g">built for unstructured Indian roads</span></h1>
+      <p class="lead">Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC boundary refinement—built on YOLOv8l-Seg to handle unmarked lanes, unpaved shoulders, and mixed Indian traffic across highways, city streets, and rural roads.</p>
+      <div class="btns">
+        <a class="btn primary" href="#demos">Watch live demos</a>
+        <a class="btn" href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a>
+        <a class="btn" href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg">HF Model</a>
+        <a class="btn" href="https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset">HF Dataset</a>
+      </div>
+      <div class="tags">
+        <span class="tag">YOLOv8l-Seg</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">AutoSegmentor (SAM2)</span>
+        <span class="tag">SLIC Superpixels</span>
+        <span class="tag">Hugging Face</span>
       </div>
     </div>
-  </header>
-
-  <main class="container">
+    <div class="hero-right reveal">
+      <figure class="hero-art">
+        <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp" alt="YOLOv8l-Seg drivable road mask and vehicle detection on an Indian road" loading="eager">
+        <div class="cap">YOLOv8l-Seg road mask + safe-corridor vehicle detection</div>
+      </figure>
+    </div>
+  </div>
+  <div class="hero-meta reveal">
     <div class="metrics">
-      <div class="card">
-        <div class="metric-val">0.8983</div>
-        <div class="metric-lbl">Mean IoU (854×480 Test)</div>
+      <div class="metric"><b>0.8983 mIoU</b><span>drivable road segmentation at 854×480</span></div>
+      <div class="metric"><b>95.21%</b><span>pixel accuracy on real Indian road footage</span></div>
+      <div class="metric"><b>53,611 frames</b><span>40 dashcam videos auto-labeled with AutoSegmentor</span></div>
+      <div class="metric"><b>Dual-model</b><span>drivable surface minus vehicles, bikes &amp; pedestrians</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="part" id="overview">
+  <div class="wrap">
+    <div class="part-head reveal"><div class="part-num">01</div><div><div class="kicker">Overview</div><h2>Built for roads without painted lanes</h2></div></div>
+    <div class="reveal">
+      <p class="lead">Standard ADAS benchmarks assume crisp lane stripes, uniform curbs, and predictable traffic. Indian driving environments rarely follow those rules: markings fade or disappear, paved asphalt blends into unpaved shoulders, and two-wheelers, auto-rickshaws, trucks, and pedestrians share the same corridor under harsh glare, tree shadows, and monsoon rain.</p>
+      <p class="lead">This project focuses on predicting the full drivable road surface directly from front-facing dashcam video using a custom-trained <b>YOLOv8l-Seg</b> model (<code>RoadSeg</code>), then optionally subtracting detected road users to highlight the open safe corridor in real time.</p>
+      <div class="takeaway"><b>Why segment the surface instead of only lane lines?</b> When painted lane markings vanish or traffic spills across shoulders, line-based detectors lose reference. Segmenting the drivable surface directly—and carving out occupied obstacle zones—keeps perception reliable across highways, city traffic, and rural roads alike.</div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="demos">
+  <div class="wrap">
+    <div class="part-head reveal"><div class="part-num">02</div><div><div class="kicker">Live demos</div><h2>Road segmentation &amp; safe-corridor inference</h2></div></div>
+    <div class="reveal">
+      <p class="lead">Recorded directly on real Indian dashcam footage at 854×480 resolution. Click play on either clip to inspect continuous road-surface prediction and obstacle awareness.</p>
+      <div class="grid2">
+        <div class="fig-wrap">
+          <figure class="shot">
+            <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp">
+              <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figcaption><b>Safe-corridor inference (21 s)</b> · YOLOv8l-Seg drivable road mask paired with vehicle and two-wheeler detection</figcaption>
+        </div>
+        <div class="fig-wrap">
+          <figure class="shot">
+            <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp">
+              <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figcaption><b>Extended highway &amp; urban run (94 s)</b> · Continuous drivable-surface tracking across dappled shadows, oncoming trucks, and unmarked edges</figcaption>
+        </div>
       </div>
-      <div class="card">
-        <div class="metric-val">95.21%</div>
-        <div class="metric-lbl">Pixel Accuracy (Precision 0.9692)</div>
-      </div>
-      <div class="card">
-        <div class="metric-val">0.8389</div>
-        <div class="metric-lbl">Peak Mask mAP@50 (Epoch 63)</div>
-      </div>
-      <div class="card">
-        <div class="metric-val">53,611</div>
-        <div class="metric-lbl">Aligned 1080p SAM2-Labeled Frames</div>
+
+      <div class="grid2" style="margin-top: 22px;">
+        <div class="card">
+          <h3>What the overlay shows</h3>
+          <ul class="clean">
+            <li><b>Green drivable surface:</b> single-class <code>RoadSeg</code> mask separating navigable asphalt from unpaved shoulders and roadside clutter.</li>
+            <li><b>Obstacle bounding boxes:</b> dynamic vehicles, trucks, and two-wheelers detected alongside the road mask.</li>
+            <li><b>Safe-corridor subtraction:</b> dual-model mode carves occupied obstacle footprints out of the drivable mask so only free road remains highlighted.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Real-world focus</h3>
+          <ul class="clean">
+            <li><b>Real-time resolution:</b> tuned at 854×480 for smooth live video playback without sacrificing boundary accuracy.</li>
+            <li><b>Challenging lighting:</b> trained across bright sun, tree-canopy shadows, overcast skies, rain, and nighttime driving.</li>
+            <li><b>Optional edge snapping:</b> SLIC superpixel post-processing tightens road boundaries along curbs and gravel transitions.</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <section id="demo">
-      <h2>ADAS Model Inference Demo</h2>
-      <p class="section-desc">
-        Live road segmentation and vehicle safe-corridor output on real Indian road dashcam footage at 854×480 resolution.
-      </p>
-      <div class="video-shell">
-        <video controls autoplay muted loop playsinline poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_poster.jpg">
-          <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4" type="video/mp4" />
-          <source src="../assets/demo_inference.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video playback.
-        </video>
-        <div class="caption">
-          <span>YOLOv8l-Seg (<code>RoadSeg</code>) drivable road mask + vehicle obstacle detection</span>
-          <a href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg" target="_blank" rel="noopener">Download Model on Hugging Face ↗</a>
-        </div>
+<section class="part" id="pipeline">
+  <div class="wrap">
+    <div class="part-head reveal"><div class="part-num">03</div><div><div class="kicker">How it works</div><h2>From dashcam frame to safe corridor</h2></div></div>
+    <div class="reveal">
+      <p class="lead">A compact perception flow combining learned road segmentation, optional obstacle subtraction, and visual boundary refinement.</p>
+      <div class="steps">
+        <div class="step"><b>Dashcam input</b><span>Forward-facing RGB video stream resized to 854×480 for real-time edge or GPU inference.</span></div>
+        <div class="step"><b>RoadSeg (YOLOv8l-Seg)</b><span>Predicts the drivable road polygon directly from road texture and geometry—no lane markings required.</span></div>
+        <div class="step"><b>Safe-corridor subtraction</b><span>Optional secondary detector locates cars, bikes, autos, and pedestrians and removes occupied space from the mask.</span></div>
+        <div class="step"><b>Superpixel refinement</b><span>Optional SLIC boundary snapping tightens jagged edges along curbs, shadows, and unpaved shoulders.</span></div>
       </div>
-      <div class="video-shell" style="margin-top: 24px;">
-        <video controls muted loop playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp">
-          <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.mp4" type="video/mp4" />
-          <source src="../assets/portfolio/road_segmentation_full.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video playback.
-        </video>
-        <div class="caption">
-          <span>Extended Indian Highway &amp; Urban Road Segmentation Run (H.264 Web Stream)</span>
-          <a href="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/manifest.json" target="_blank" rel="noopener">Portfolio Media Manifest ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="dataset">
-      <h2>Paired Video Dataset Preview</h2>
-      <p class="section-desc">
-        All 53,611 frames were auto-labeled and verified using our companion tool <a href="https://github.com/thippeswammy/AutoSegmentor" target="_blank" rel="noopener"><strong>AutoSegmentor</strong></a> (SAM2 + CoTracker3 + PyQt5 UI) and are distributed as two frame-synchronized 1080p MP4 videos (<code>originalVideoDataset.mp4</code> + <code>maskVideoDataset.mp4</code>, ~6.2 GB total) with a one-command converter to Ultralytics YOLO format.
-      </p>
-      <div class="video-shell">
-        <video controls autoplay muted loop playsinline poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_poster.jpg">
-          <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4" type="video/mp4" />
-          <source src="../assets/dataset_preview.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video playback.
-        </video>
-        <div class="caption">
-          <span>3-Panel Preview: Original Dashcam (1080p) | SAM2 Binary Road Mask | Aligned Overlay</span>
-          <a href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki/Dataset-Preparation">Dataset Conversion API Docs ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="quickstart">
-      <h2>Quickstart (Model-Only or Full Dataset)</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Download Only the Model &amp; Run Inference</h3>
-          <pre><code>pip install -r requirements.txt
-
-python inference/predict_video.py \
-  --source path/to/dashcam.mp4 \
-  --hf-repo Thippeswammy/adas-indian-road-yolov8l-seg \
-  --resolution 854 480 \
-  --side-by-side \
-  --save outputs/demo_inference.mp4</code></pre>
-        </div>
-        <div class="card">
-          <h3>Download Dataset &amp; Convert to YOLO</h3>
-          <pre><code>python data_processing/video_pair_to_yolo.py \
-  --hf-dataset-repo Thippeswammy/adas-indian-road-dataset \
-  --output-dir dataset/indian_road_yolo \
-  --split-mode block \
-  --stride 1</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="results">
-      <h2>Training &amp; Validation Diagnostics</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>100-Epoch Loss &amp; mAP Curves</h3>
-          <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/Model/RoadSeg/results.png" alt="YOLOv8l-Seg Training Curves" />
-        </div>
-        <div class="card">
-          <h3>Validation Batch Predictions</h3>
-          <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/Model/RoadSeg/val_batch0_pred.jpg" alt="Validation Batch Predictions" />
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      ADAS for Indian Road Vehicle • MIT License • Maintained by <a href="https://github.com/thippeswammy">@thippeswammy</a>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section class="part" id="dataset">
+  <div class="wrap">
+    <div class="part-head reveal"><div class="part-num">04</div><div><div class="kicker">Dataset showcase</div><h2>53,611 SAM2-labeled Indian road frames</h2></div></div>
+    <div class="reveal">
+      <p class="lead">All 40 real-world Indian driving videos—spanning highways, city arteries, and rural roads across sunny, cloudy, rainy, and nighttime scenes—were auto-labeled and verified with companion tool <a href="https://thippeswammy.github.io/AutoSegmentor/"><b>AutoSegmentor</b></a> (SAM2 + CoTracker3) and published on Hugging Face as frame-aligned 1080p paired videos.</p>
+      <div class="fig-wrap">
+        <figure class="shot">
+          <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/dataset_preview.poster.webp">
+            <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figcaption><b>3-panel paired dataset preview (8 s)</b> · Original 1080p Indian dashcam footage · SAM2 binary road mask · Frame-aligned overlay</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="related">
+  <div class="wrap">
+    <div class="part-head reveal"><div class="part-num">05</div><div><div class="kicker">Explore</div><h2>Code, documentation &amp; related projects</h2></div></div>
+    <div class="reveal">
+      <p class="lead">This page highlights the live demos and perception overview. Installation instructions, CLI quickstart, training setup, and full evaluation benchmarks live in the repository and Wiki.</p>
+      <div class="card links-list">
+        <a href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle">ADAS-for-Indian-Road-Vehicle (source code &amp; README)<span>GitHub →</span></a>
+        <a href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/wiki">Technical Wiki (quickstart, dataset prep, training &amp; benchmarks)<span>Wiki →</span></a>
+        <a href="https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg">Pretrained YOLOv8l-Seg RoadSeg weights<span>Hugging Face →</span></a>
+        <a href="https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset">53,611-frame Indian Road paired video dataset<span>Hugging Face →</span></a>
+        <a href="https://thippeswammy.github.io/AutoSegmentor/">AutoSegmentor (companion SAM2 + CoTracker3 annotation studio)<span>Showcase →</span></a>
+        <a href="https://thippeswammy.github.io/LaneLinesDetection/">LaneLinesDetection (progressive Hough to HybridNets perception)<span>Showcase →</span></a>
+        <a href="https://thippeswammy.github.io/">Portfolio<span>thippeswammy.github.io →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Thippeswamy K S</span>
+    <a href="https://thippeswammy.github.io/">Portfolio</a>
+    <a href="https://github.com/thippeswammy">GitHub</a>
+    <a href="https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle">Source of this project</a>
+  </div>
+</footer>
+
+<a class="to-top" href="#" aria-label="Back to top">↑</a>
+<div id="lb"><img alt=""></div>
+<script>
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COARSE = window.matchMedia('(pointer: coarse)').matches;
+  var root = document.documentElement;
+  var css = getComputedStyle(root);
+  function rgbVar(n) { return (css.getPropertyValue(n) || '16,185,129').trim().split(',').map(Number); }
+  var CA = rgbVar('--accent-rgb'), CB = rgbVar('--b-rgb'), CC = rgbVar('--c-rgb');
+
+  function rgba(c, a) { a = a < 0 ? 0 : (a > 1 ? 1 : a); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
+  function line(ctx, x1, y1, x2, y2) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+
+  /* animated dashcam road perspective background with highlighted drivable corridor */
+  function roadScene(W, H, M) {
+    return function (ctx, t) {
+      var hy = H * .40, vx = W * .5 + Math.sin(t * .00022) * W * .05 - M.x * W * .05, bend = Math.sin(t * .00017) * .9;
+      var lw = Math.max(W * .2, 260), phase = (t * .0009) % 2, i, f, k;
+      function X(kk, ff) { return vx + (W * .5 + kk * lw - vx) * ff + bend * W * .22 * ff * (1 - ff) * (1 - ff); }
+      function Y(ff) { return hy + (H - hy) * ff; }
+      var g = ctx.createLinearGradient(0, hy - 40, 0, hy + 80);
+      g.addColorStop(0, rgba(CA, 0)); g.addColorStop(.5, rgba(CA, .07)); g.addColorStop(1, rgba(CA, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, hy - 40, W, 120);
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(CA, .07); ctx.beginPath();
+      for (i = 0; i < 14; i++) { var z = ((i + phase * 7) % 14) / 14; f = .03 + z * z; if (f <= 1) line(ctx, X(-3, f), Y(f), X(3, f), Y(f)); }
+      for (k = -3; k <= 3; k++) { ctx.moveTo(X(k, .02), Y(.02)); for (f = .06; f <= 1.001; f += .06) ctx.lineTo(X(k, f), Y(f)); }
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(-.65, .03), Y(.03));
+      for (f = .06; f <= 1.001; f += .04) ctx.lineTo(X(-.65, f), Y(f));
+      for (f = 1; f >= .029; f -= .04) ctx.lineTo(X(.65, f), Y(f));
+      ctx.closePath();
+      var lg = ctx.createLinearGradient(0, hy, 0, H); lg.addColorStop(0, rgba(CA, 0)); lg.addColorStop(1, rgba(CA, .16));
+      ctx.fillStyle = lg; ctx.fill();
+      [-1.5, 1.5].forEach(function (kk) {
+        ctx.strokeStyle = rgba(CA, .42); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(kk, .03), Y(.03));
+        for (f = .05; f <= 1.001; f += .03) ctx.lineTo(X(kk, f), Y(f)); ctx.stroke();
+      });
+      [-.65, .65].forEach(function (kk) {
+        ctx.beginPath();
+        for (f = .03; f < 1; f += .012) {
+          var d = (1 / f + phase * 2) % 2.4;
+          if (d < 1.2) { line(ctx, X(kk, f), Y(f), X(kk, f + .012), Y(f + .012)); }
+        }
+        ctx.strokeStyle = rgba(CB, .55); ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = rgba(CC, .65);
+        for (f = .1; f < 1; f += .09) { ctx.beginPath(); ctx.arc(X(kk, f), Y(f), 1 + f * 2.2, 0, 6.283); ctx.fill(); }
+      });
+    };
+  }
+
+  function startCloud() {
+    var cv = document.getElementById('cloud');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d', { alpha: true });
+    var W, H, DPR, draw, M = { x: 0, y: 0, tx: 0, ty: 0 }, visible = true;
+    function size() {
+      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      draw = roadScene(W, H, M);
+    }
+    size();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (COARSE && Math.abs(window.innerWidth - W) < 2) return; size(); if (REDUCED) frame(4000); }, 150); });
+    window.addEventListener('mousemove', function (e) { M.tx = e.clientX / W - .5; M.ty = e.clientY / H - .5; }, { passive: true });
+    document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && !REDUCED) requestAnimationFrame(loop); });
+    function frame(t) {
+      M.x += (M.tx - M.x) * .05; M.y += (M.ty - M.y) * .05;
+      ctx.clearRect(0, 0, W, H);
+      draw(ctx, t);
+    }
+    var LOW = COARSE || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4), last = 0;
+    function loop(t) {
+      if (!visible) return;
+      t = t || performance.now();
+      if (t - last > (LOW ? 48 : 16)) { frame(t); last = t; }
+      requestAnimationFrame(loop);
+    }
+    if (REDUCED) frame(4000); else requestAnimationFrame(loop);
+  }
+
+  var header = document.querySelector('header.top'), bar = document.querySelector('.progress span'), toTop = document.querySelector('.to-top');
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (header) {
+      header.classList.toggle('scrolled', y > 30);
+      header.classList.toggle('hidden', y > 300 && y > lastY + 4);
+      if (y < lastY - 4) header.classList.remove('hidden');
+    }
+    if (toTop) toTop.classList.toggle('on', y > 700);
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var links = [].slice.call(document.querySelectorAll('nav.links a[href^="#"]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section.part[id]').forEach(function (s) { io.observe(s); });
+
+    var rv = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { rv.observe(el); });
+    root.classList.add('rv');
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* card mouse glow */
+  if (!COARSE) document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.card');
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* image lightbox */
+  var lb = document.getElementById('lb'), lbImg = lb && lb.querySelector('img');
+  if (lb) {
+    document.querySelectorAll('figure img, .hero-art img').forEach(function (img) {
+      img.addEventListener('click', function () { lbImg.src = img.currentSrc || img.src; lb.classList.add('on'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('on'); lbImg.src = ''; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.click(); });
+  }
+
+  try { startCloud(); } catch (err) { /* background is decoration only */ }
+})();
+</script>
 </body>
 </html>

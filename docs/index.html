@@ -10,7 +10,7 @@
   <meta property="og:title" content="ADAS for Indian Road Vehicle — Drivable Road &amp; Safe-Corridor Showcase">
   <meta property="og:description" content="Real-time drivable road segmentation, dual-model safe-corridor obstacle subtraction, and SLIC boundary refinement built on YOLOv8l-Seg for unstructured Indian driving environments.">
   <meta property="og:url" content="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">
-  <meta property="og:image" content="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp">
+  <meta property="og:image" content="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp">
   <link rel="canonical" href="https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,8 +235,8 @@
     </div>
     <div class="hero-right reveal">
       <figure class="hero-art">
-        <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp" alt="YOLOv8l-Seg drivable road mask and vehicle detection on an Indian road" loading="eager">
-        <div class="cap">YOLOv8l-Seg road mask + safe-corridor vehicle detection</div>
+        <img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp" alt="YOLOv8l-Seg drivable road segmentation on an Indian highway" loading="eager">
+        <div class="cap">YOLOv8l-Seg Indian highway &amp; urban road segmentation</div>
       </figure>
     </div>
   </div>
@@ -265,24 +265,14 @@
   <div class="wrap">
     <div class="part-head reveal"><div class="part-num">02</div><div><div class="kicker">Live demos</div><h2>Road segmentation &amp; safe-corridor inference</h2></div></div>
     <div class="reveal">
-      <p class="lead">Recorded directly on real Indian dashcam footage at 854×480 resolution. Click play on either clip to inspect continuous road-surface prediction and obstacle awareness.</p>
-      <div class="grid2">
-        <div class="fig-wrap">
-          <figure class="shot">
-            <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp">
-              <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4" type="video/mp4">
-            </video>
-          </figure>
-          <figcaption><b>Safe-corridor inference (21 s)</b> · YOLOv8l-Seg drivable road mask paired with vehicle and two-wheeler detection</figcaption>
-        </div>
-        <div class="fig-wrap">
-          <figure class="shot">
-            <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp">
-              <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.mp4" type="video/mp4">
-            </video>
-          </figure>
-          <figcaption><b>Extended highway &amp; urban run (94 s)</b> · Continuous drivable-surface tracking across dappled shadows, oncoming trucks, and unmarked edges</figcaption>
-        </div>
+      <p class="lead">Recorded directly on real Indian dashcam footage at 854×480 resolution. Click play to inspect continuous road-surface prediction and obstacle awareness across highways, urban streets, and rural roads.</p>
+      <div class="fig-wrap">
+        <figure class="shot">
+          <video controls muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp">
+            <source src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figcaption><b>Extended Indian highway &amp; urban run (94 s)</b> · Continuous YOLOv8l-Seg drivable-surface tracking across tree shadows, oncoming trucks, two-wheelers, and unmarked shoulders</figcaption>
       </div>
 
       <div class="grid2" style="margin-top: 22px;">

@@ -8,7 +8,7 @@ This page covers running real-time inference from **Hugging Face Hub (model-only
 
 https://github.com/user-attachments/assets/c799c248-3dcf-4942-b0d6-d8d7b0c3a33e
 
-🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • **Repo Video Asset**: [`assets/demo_inference.mp4`](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/blob/master/assets/demo_inference.mp4)
+🌐 **Interactive Demo Showcase**: [GitHub Pages](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/) • **Repo Video Asset**: [`assets/portfolio/road_segmentation_full.mp4`](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/blob/master/assets/portfolio/road_segmentation_full.mp4)
 
 ---
 

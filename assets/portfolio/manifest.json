@@ -1,18 +1,8 @@
 {
   "schemaVersion": 1,
   "repo": "ADAS-for-Indian-Road-Vehicle",
-  "updatedAt": "2026-12-12T15:32:53Z",
+  "updatedAt": "2026-12-26T17:45:00Z",
   "items": [
-    {
-      "type": "video",
-      "url": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4",
-      "poster": "demo_inference.poster.webp",
-      "title": "Real-Time YOLOv8l-Seg Drivable Road & Safe-Corridor Inference",
-      "width": 852,
-      "height": 480,
-      "duration": 21.13,
-      "hasAudio": true
-    },
     {
       "type": "video",
       "src": "road_segmentation_full.mp4",

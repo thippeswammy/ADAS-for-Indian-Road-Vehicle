@@ -55,7 +55,7 @@ git push origin master
      --no-display \
      --save outputs/demo_inference.mp4
    ```
-4. Stage the Model Card, weights, training logs, diagnostic plots, and embedded demo video (`assets/demo_inference.mp4` + `assets/demo_poster.jpg`):
+4. Stage the Model Card, weights, training logs, diagnostic plots, and embedded demo video (`assets/portfolio/road_segmentation_full.mp4` + `assets/portfolio/road_segmentation_full.poster.webp`):
    ```bash
    mkdir -p /tmp/hf-roadseg-model/assets
    cp huggingface/model/README.md /tmp/hf-roadseg-model/README.md
@@ -66,8 +66,8 @@ git push origin master
       Model/RoadSeg/val_batch0_pred.jpg \
       Model/RoadSeg/MaskPR_curve.png \
       Model/RoadSeg/confusion_matrix_normalized.png \
-      assets/demo_inference.mp4 \
-      assets/demo_poster.jpg \
+      assets/portfolio/road_segmentation_full.mp4 \
+      assets/portfolio/road_segmentation_full.poster.webp \
       /tmp/hf-roadseg-model/assets/
    ```
 5. Upload the Model repository:

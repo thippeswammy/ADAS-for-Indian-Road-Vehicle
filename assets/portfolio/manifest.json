@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repo": "ADAS-for-Indian-Road-Vehicle",
   "updatedAt": "2026-12-26T17:45:00Z",
   "items": [
@@ -15,14 +15,15 @@
     },
     {
       "type": "video",
-      "url": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4",
       "poster": "dataset_preview.poster.webp",
       "title": "Paired 53.6k-Frame Dataset Preview (Original | SAM2 Mask | Overlay)",
       "width": 1278,
       "height": 240,
       "duration": 8.0,
       "hasAudio": false,
-      "fit": "contain"
+      "fit": "contain",
+      "src": "dataset_preview.mp4"
     }
-  ]
+  ],
+  "owner": "thippeswammy"
 }

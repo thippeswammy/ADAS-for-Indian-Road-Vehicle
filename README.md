@@ -20,9 +20,9 @@ Built on **YOLOv8l-Seg**, this project provides an end-to-end Advanced Driver As
 https://github.com/user-attachments/assets/c799c248-3dcf-4942-b0d6-d8d7b0c3a33e
 
 - 🌐 **Interactive Demo Showcase (GitHub Pages)**: https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ • **Repo Clip**: [`assets/portfolio/road_segmentation_full.mp4`](assets/portfolio/road_segmentation_full.mp4)
-- 🎞️ **Paired Dataset Preview (Original | SAM2 Mask | Overlay)**: [`assets/dataset_preview.mp4`](assets/dataset_preview.mp4) • **Portfolio Manifest**: [`assets/portfolio/manifest.json`](assets/portfolio/manifest.json)
+- 🎞️ **Paired Dataset Preview (Original | SAM2 Mask | Overlay)**: [`assets/portfolio/dataset_preview.mp4`](assets/portfolio/dataset_preview.mp4) • **Portfolio Manifest**: [`assets/portfolio/manifest.json`](assets/portfolio/manifest.json)
 
-[![Dataset Preview](assets/dataset_preview.gif)](assets/dataset_preview.mp4)
+[![Dataset Preview — Click to watch HD video](assets/portfolio/dataset_preview.poster.webp)](https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/#demos)
 
 ---
 
@@ -214,7 +214,7 @@ python visualization/visualize_yolov8_filters_feature_maps.py \
 ### Demo Video & GitHub Pages Showcase
 
 - 🌐 **Live GitHub Pages Site**: https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ ([`docs/index.html`](docs/index.html))
-- 🎬 **Repo Demo Clips**: [`assets/portfolio/road_segmentation_full.mp4`](assets/portfolio/road_segmentation_full.mp4) • [`assets/dataset_preview.mp4`](assets/dataset_preview.mp4)
+- 🎬 **Repo Demo Clips**: [`assets/portfolio/road_segmentation_full.mp4`](assets/portfolio/road_segmentation_full.mp4) • [`assets/portfolio/dataset_preview.mp4`](assets/portfolio/dataset_preview.mp4)
 
 ---
 

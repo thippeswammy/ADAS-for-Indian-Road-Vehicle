@@ -83,11 +83,11 @@ git push origin master
    ```bash
    hf repo create Thippeswammy/adas-indian-road-dataset --repo-type dataset
    ```
-2. Upload the Dataset Card, inline dataset preview video (`assets/dataset_preview.mp4` + `assets/dataset_poster.jpg`), and both frame-aligned MP4 videos (`originalVideoDataset.mp4` + `maskVideoDataset.mp4`):
+2. Upload the Dataset Card, inline dataset preview video (`assets/portfolio/dataset_preview.mp4` + `assets/portfolio/dataset_preview.poster.webp`), and both frame-aligned MP4 videos (`originalVideoDataset.mp4` + `maskVideoDataset.mp4`):
    ```bash
    hf upload Thippeswammy/adas-indian-road-dataset huggingface/dataset/README.md README.md --repo-type dataset
-   hf upload Thippeswammy/adas-indian-road-dataset assets/dataset_preview.mp4 assets/dataset_preview.mp4 --repo-type dataset
-   hf upload Thippeswammy/adas-indian-road-dataset assets/dataset_poster.jpg assets/dataset_poster.jpg --repo-type dataset
+   hf upload Thippeswammy/adas-indian-road-dataset assets/portfolio/dataset_preview.mp4 assets/portfolio/dataset_preview.mp4 --repo-type dataset
+   hf upload Thippeswammy/adas-indian-road-dataset assets/portfolio/dataset_preview.poster.webp assets/portfolio/dataset_preview.poster.webp --repo-type dataset
    hf upload Thippeswammy/adas-indian-road-dataset /path/to/originalVideoDataset.mp4 originalVideoDataset.mp4 --repo-type dataset
    hf upload Thippeswammy/adas-indian-road-dataset /path/to/maskVideoDataset.mp4 maskVideoDataset.mp4 --repo-type dataset
    ```
